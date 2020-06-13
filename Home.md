@@ -54,7 +54,7 @@ Un clúster de Kubernetes usa el docker-registry tipo secret para autenticarse c
 
 * Insertamos las siguiente información en el YAML
 
-  apiVersion: v1``
+  apiVersion: v1
   kind: Pod
   metadata:
     name: private-reg
@@ -66,10 +66,11 @@ Un clúster de Kubernetes usa el docker-registry tipo secret para autenticarse c
     - name: regcred
 
 * dónde:
-____•	< your-private-image > Es el Docker push de la imagen en nuestro caso ____
-____umgsoii2020/node-health:tagname ____
-____•	regcred  es el nombre del Secret ____
-____•	Name Es el nombre que le damos al pod.____
+_•	< your-private-image > Es el Docker push de la imagen en nuestro caso _
+_umgsoii2020/node-health:tagname _
+_•	regcred  es el nombre del Secret _
+_•	Name Es el nombre que le damos al pod._
+
 De esta forma quedaron configuradas correctamente nuestras  credenciales de Docker en el clúster llamado regcred.
 
 *	Paso 5 

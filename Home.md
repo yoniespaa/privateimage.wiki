@@ -54,16 +54,16 @@ Un clúster de Kubernetes usa el docker-registry tipo secret para autenticarse c
 
 * Insertamos las siguiente información en el YAML
 
-`apiVersion: v1`
-`kind: Pod`
-`metadata:`
-  `name: private-reg`
-`spec:`
-  `containers:`
-  `- name: private-reg-container`
-    `image: <your-private-image>`
-  `imagePullSecrets:`
-  `- name: regcred`
+  apiVersion: v1``
+  kind: Pod
+  metadata:
+    name: private-reg
+  spec:
+    containers:
+    - name: private-reg-container
+      image: <your-private-image>
+    imagePullSecrets:
+    - name: regcred
 
 * dónde:
 ____•	< your-private-image > Es el Docker push de la imagen en nuestro caso ____

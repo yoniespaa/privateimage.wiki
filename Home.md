@@ -43,9 +43,9 @@ Un clúster de Kubernetes usa el docker-registry tipo secret para autenticarse c
 
 * Una vez ejecutamos el docker login, puede copiar esa credencial en Kubernetes:
 
-     kubectl create secret generic regcred \
-    --from-file=.dockerconfigjson=<path/to/.docker/config.json> \
-    --type=kubernetes.io/dockerconfigjson
+          kubectl create secret generic regcred \
+         --from-file=.dockerconfigjson=<path/to/.docker/config.json> \
+         --type=kubernetes.io/dockerconfigjson
 
 *	Paso 4
 * Creamos un YAML con el cual podremos editar para poner la información de nuestro respositorio privado :
@@ -54,16 +54,16 @@ Un clúster de Kubernetes usa el docker-registry tipo secret para autenticarse c
 
 * Insertamos las siguiente información en el YAML
 
-  apiVersion: v1
-  kind: Pod
-  metadata:
-    name: private-reg
-  spec:
-    containers:
-    - name: private-reg-container
-      image: <your-private-image>
-    imagePullSecrets:
-    - name: regcred
+       apiVersion: v1
+       kind: Pod
+       metadata:
+         name: private-reg
+       spec:
+         containers:
+         - name: private-reg-container
+           image: <your-private-image>
+         imagePullSecrets:
+         - name: regcred
 
 * dónde:
 _•	< your-private-image > Es el Docker push de la imagen en nuestro caso _

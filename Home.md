@@ -23,7 +23,7 @@ docker login
 El proceso de inicio de sesión creó un config.json archivo que contiene un token de autorización.
 Para ver el config.json archivo:
 
-cat ~/.docker/config.json
+_cat ~/.docker/config.json_
 
 La salida contiene una sección similar a esta:
 {

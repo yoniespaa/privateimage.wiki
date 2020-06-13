@@ -25,17 +25,17 @@ Nos autenticamos con el usuario y contraseña de Docker para obtener una imagen 
 * El proceso de inicio de sesión creó un config.json archivo que contiene un token de autorización.
 Para ver el config.json archivo:
 
-cat ~/.docker/config.json
+     cat ~/.docker/config.json
 
 La salida contiene una sección similar a esta:
 
-{
-    "auths": {
-        "https://index.docker.io/v1/": {
+         {
+           "auths": {
+             "https://index.docker.io/v1/": {
             "auth": "c3R...zE2"
-        }
-    }
-}
+             }
+           }
+         }
 
 *	Paso 3
 * Creamos un secret basado en las credenciales existentes de docker: 
@@ -43,39 +43,39 @@ Un clúster de Kubernetes usa el docker-registry tipo secret para autenticarse c
 
 * Una vez ejecutamos el docker login, puede copiar esa credencial en Kubernetes:
 
-kubectl create secret generic regcred \
+     kubectl create secret generic regcred \
     --from-file=.dockerconfigjson=<path/to/.docker/config.json> \
     --type=kubernetes.io/dockerconfigjson
 
 *	Paso 4
 * Creamos un YAML con el cual podremos editar para poner la información de nuestro respositorio privado :
 
-Nano private-reg-pod.yaml
+       Nano private-reg-pod.yaml
 
 * Insertamos las siguiente información en el YAML
 
-apiVersion: v1
-kind: Pod
-metadata:
-  name: private-reg
-spec:
-  containers:
-  - name: private-reg-container
-    image: <your-private-image>
-  imagePullSecrets:
-  - name: regcred
+`apiVersion: v1`
+`kind: Pod`
+`metadata:`
+  `name: private-reg`
+`spec:`
+  `containers:`
+  `- name: private-reg-container`
+    `image: <your-private-image>`
+  `imagePullSecrets:`
+  `- name: regcred`
 
 * dónde:
-_•	< your-private-image > Es el Docker push de la imagen en nuestro caso _
-_umgsoii2020/node-health:tagname _
-_•	regcred  es el nombre del Secret _
-_•	Name Es el nombre que le damos al pod._
+____•	< your-private-image > Es el Docker push de la imagen en nuestro caso ____
+____umgsoii2020/node-health:tagname ____
+____•	regcred  es el nombre del Secret ____
+____•	Name Es el nombre que le damos al pod.____
 De esta forma quedaron configuradas correctamente nuestras  credenciales de Docker en el clúster llamado regcred.
 
 *	Paso 5 
 * Mostramos el archivo de configuración en formato YAML:
 
-Nano private-reg-pod.yaml
+           Nano private-reg-pod.yaml
 
 El resultado es el siguiente:
  
@@ -88,12 +88,12 @@ El imagePullSecretscampo en el archivo de configuración especifica que Kubernet
 *	Paso 7
 * Creamos un Pod (que es el registro que ya colocamos en kubernetes)  utilizando el YAML que anteriormente configuramos usa el secret y verifica que el Pod se esté ejecutando:
 
-kubectl apply -f my-private-reg-pod.yaml
+        kubectl apply -f my-private-reg-pod.yaml
  
 *	Paso 8
 * Mostramos nuestros pod para verificar que se encuentre cargardo
 
- kubectl get pod private-reg
+        kubectl get pod private-reg
 
  
 

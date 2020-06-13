@@ -15,8 +15,8 @@ Cargamos una imagen al repositorio privado
  	DESCARGA DE LA IMAGEN DEL REPOSITORIO PRIVADO: 
 Lo que realizamos fue acceder a nuestro respositorio privado desde el cluster de kubernetes, para lo cual creamos el Secret, que contiene la llave que nos brinda acceso directo al repositorio privado y así poder descargar la imagen. 
 
-* Paso 1 
-* Iniciamos sesión en Docker
+*Paso 1 
+*Iniciamos sesión en Docker
 Nos autenticamos con el usuario y contraseña de Docker para obtener una imagen privada:
 
 docker login

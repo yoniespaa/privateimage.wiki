@@ -92,7 +92,7 @@ kubectl apply -f my-private-reg-pod.yaml
 -	Paso 8
 Mostramos nuestros pod para verificar que se encuentre cargardo
 
-# kubectl get pod private-reg
+ #kubectl get pod private-reg
 
  
 
